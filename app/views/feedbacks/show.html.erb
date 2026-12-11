@@ -1,0 +1,16 @@
+<h1><%= @feedback.title %></h1>
+
+<p><strong>Status:</strong> <%= @feedback.status %></p>
+<p><%= @feedback.description %></p>
+<p><em>Submitted <%= @feedback.created_at.strftime("%B %d, %Y") %></em></p>
+
+<% if @feedback.allowed_transitions.any? %>
+  <p><strong>Move to:</strong></p>
+  <% @feedback.allowed_transitions.each do |next_status| %>
+    <%= button_to next_status, transition_feedback_path(@feedback, status: next_status), method: :patch %>
+  <% end %>
+<% else %>
+  <p><em>This feedback is in a final state.</em></p>
+<% end %>
+
+<%= link_to "← Back to all feedback", feedbacks_path %>

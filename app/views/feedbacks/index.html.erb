@@ -1,0 +1,18 @@
+<h1>Feedback</h1>
+
+<%= link_to "Submit new feedback", new_feedback_path %>
+
+<% if @feedbacks.any? %>
+  <ul>
+    <% @feedbacks.each do |feedback| %>
+      <li>
+        <%= link_to feedback.title, feedback_path(feedback) %>
+        — <%= feedback.status %>
+        <br>
+        <%= feedback.description %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No feedback yet.</p>
+<% end %>
