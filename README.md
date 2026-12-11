@@ -1,24 +1,31 @@
-# README
+# Feedback Hub
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A web application for collecting and managing product feedback through a structured review workflow. Built with Ruby on Rails.
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- Submit feedback with title and description
+- Validation to ensure data integrity
+- A status workflow (submitted → under review → planned → shipped, with a declined path and reopen support) enforced by a state machine that only permits valid transitions
+- View all feedback and drill into individual items
+- Status transitions driven directly by the state machine, so the UI only ever offers legal next steps
 
-* System dependencies
+## Tech Stack
 
-* Configuration
+- Ruby on Rails 8
+- PostgreSQL
+- Ruby 3.2
 
-* Database creation
+## Planned
 
-* Database initialization
+- AI-assisted categorization of incoming feedback, with human-in-the-loop review and an audit trail of suggestions versus confirmed values
 
-* How to run the test suite
+## Getting Started
 
-* Services (job queues, cache servers, search engines, etc.)
+```bash
+bundle install
+bin/rails db:create db:migrate
+bin/rails server
+```
 
-* Deployment instructions
-
-* ...
+Then visit `http://localhost:3000/feedbacks`.
