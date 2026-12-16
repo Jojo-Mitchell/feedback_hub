@@ -3,6 +3,25 @@
 <p><strong>Status:</strong> <%= status_badge(@feedback.status) %></p>
 <p><%= @feedback.description %></p>
 <p><em>Submitted <%= @feedback.created_at.strftime("%B %d, %Y") %></em></p>
+<article>
+  <h3>AI Categorization</h3>
+  <% if @feedback.ai_suggested_category.present? %>
+    <p>
+      AI suggested: <strong><%= @feedback.ai_suggested_category.humanize %></strong>
+      (<%= (@feedback.ai_confidence * 100).round %>% confidence)
+    </p>
+    <p>
+      Confirmed category:
+      <% if @feedback.category.present? %>
+        <strong><%= @feedback.category.humanize %></strong>
+      <% else %>
+        <em>Needs human review (AI confidence below threshold)</em>
+      <% end %>
+    </p>
+  <% else %>
+    <p><em>Not yet categorized</em></p>
+  <% end %>
+</article>
 
 <% if @feedback.allowed_transitions.any? %>
   <p><strong>Move to:</strong></p>

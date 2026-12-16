@@ -12,6 +12,7 @@ class FeedbacksController < ApplicationController
     @feedback.status = "submitted"
 
     if @feedback.save
+      @feedback.categorize!
       redirect_to feedbacks_path, notice: "Feedback submitted!"
     else
       render :new, status: :unprocessable_entity

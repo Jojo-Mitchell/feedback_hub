@@ -1,6 +1,6 @@
 class Feedback < ApplicationRecord
   STATUSES = %w[declined planned shipped submitted under_review].freeze
-
+  AI_CONFIDENCE_THRESHOLD = 0.8
   TRANSITIONS = {
     "submitted"    => %w[under_review declined],
     "under_review" => %w[planned declined],
@@ -27,5 +27,19 @@ class Feedback < ApplicationRecord
 
   def allowed_transitions
     TRANSITIONS.fetch(status, [])
+  end
+
+  def categorize!
+    result = FeedbackCategorizer.new(title: title, description: description).call
+    return if result[:error] # AI failed — leave uncategorized, don't break anything
+
+    attrs = {
+      ai_suggested_category: result[:category],
+      ai_confidence: result[:confidence]
+    }
+    # Only auto-apply the category if the AI is confident enough
+    attrs[:category] = result[:category] if result[:confidence].to_f >= AI_CONFIDENCE_THRESHOLD
+
+    update!(attrs)
   end
 end
