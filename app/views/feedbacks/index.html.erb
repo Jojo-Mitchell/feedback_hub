@@ -7,7 +7,7 @@
     <% @feedbacks.each do |feedback| %>
       <li>
         <%= link_to feedback.title, feedback_path(feedback) %>
-        — <%= feedback.status %>
+        — <%= status_badge(feedback.status) %>
         <br>
         <%= feedback.description %>
       </li>
